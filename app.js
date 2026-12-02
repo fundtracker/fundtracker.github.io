@@ -18,8 +18,12 @@
   const GH = (() => {
     const h = location.hostname;
     if (!h.endsWith('.github.io')) return null;
-    const repo = location.pathname.split('/').filter(Boolean)[0];
-    return repo ? { owner: h.split('.')[0], repo, path: 'data.json' } : null;
+    const owner = h.split('.')[0];
+    // https://OWNER.github.io/ is served from the repo named "OWNER.github.io";
+    // https://OWNER.github.io/REPO/ from the repo "REPO".
+    const first = location.pathname.split('/').filter(Boolean)[0];
+    const repo = first && !/\.html?$/.test(first) ? first : `${owner}.github.io`;
+    return { owner, repo, path: 'data.json' };
   })();
   const API = GH && `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
 
