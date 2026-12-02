@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T03:11:55.203Z",
+  "updatedAt": "2026-12-02T03:12:02.047Z",
   "settings": {
     "title": "Travel Fund",
     "tripName": "Our 2027 Trip",
@@ -82,11 +82,5 @@
       "color": "green"
     }
   ],
-  "payments": {
-    "ericka|2027-12-31": {
-      "amount": 2000,
-      "paidOn": "2026-12-02",
-      "note": "TEST - will be removed"
-    }
-  }
+  "payments": {}
 }
