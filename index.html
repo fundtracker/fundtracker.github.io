@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Travel Fund Tracker</title>
+  <meta name="theme-color" content="#ff8a65">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Travel Fund">
+  <link rel="stylesheet" href="styles.css?v=1.6">
+</head>
+<body>
+  <!-- ===== Travel scene background (sky, sun, clouds, plane, mountains, sea, palm) ===== -->
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#5b8def"/>
+          <stop offset=".45" stop-color="#a98bea"/>
+          <stop offset=".75" stop-color="#ff9e80"/>
+          <stop offset="1" stop-color="#ffc98b"/>
+        </linearGradient>
+        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2aa8c9"/>
+          <stop offset="1" stop-color="#1572a8"/>
+        </linearGradient>
+        <radialGradient id="sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#fff4c2"/>
+          <stop offset=".6" stop-color="#ffd76e"/>
+          <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1200" height="520" fill="url(#sky)"/>
+      <circle cx="840" cy="330" r="150" fill="url(#sun)"/>
+      <circle cx="840" cy="330" r="70" fill="#ffe28a"/>
+      <!-- clouds -->
+      <g fill="#fff" opacity=".85" class="clouds">
+        <g transform="translate(120 90)"><ellipse cx="0" cy="0" rx="58" ry="20"/><ellipse cx="34" cy="-14" rx="36" ry="22"/><ellipse cx="-30" cy="-8" rx="28" ry="16"/></g>
+        <g transform="translate(640 250) scale(.8)"><ellipse cx="0" cy="0" rx="58" ry="20"/><ellipse cx="34" cy="-14" rx="36" ry="22"/><ellipse cx="-30" cy="-8" rx="28" ry="16"/></g>
+        <g transform="translate(1040 140) scale(1.1)"><ellipse cx="0" cy="0" rx="58" ry="20"/><ellipse cx="34" cy="-14" rx="36" ry="22"/><ellipse cx="-30" cy="-8" rx="28" ry="16"/></g>
+        <g transform="translate(360 190) scale(.6)" opacity=".7"><ellipse cx="0" cy="0" rx="58" ry="20"/><ellipse cx="34" cy="-14" rx="36" ry="22"/><ellipse cx="-30" cy="-8" rx="28" ry="16"/></g>
+      </g>
+      <!-- plane with dashed trail -->
+      <path d="M80 250 C 300 170, 480 230, 690 120" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12" opacity=".8"/>
+      <g transform="translate(700 112) rotate(-22)" fill="#fff">
+        <path d="M-34 4 L34 -4 L40 -1 L34 3 L-32 9 Z"/>
+        <path d="M-2 1 L10 -1 L-8 -24 L-15 -24 Z"/>
+        <path d="M-2 5 L10 3 L-7 26 L-14 26 Z"/>
+        <path d="M-28 5 L-21 4 L-31 -8 L-36 -8 Z"/>
+      </g>
+      <!-- mountains / islands -->
+      <path d="M0 400 L130 300 L220 360 L330 270 L470 390 Z" fill="#7a6cc9" opacity=".75"/>
+      <path d="M380 410 L520 320 L640 400 Z" fill="#8f7fd6" opacity=".7"/>
+      <path d="M0 420 L180 350 L300 410 L1200 410 L1200 520 L0 520 Z" fill="#5b4fb0" opacity=".35"/>
+      <!-- sea -->
+      <rect y="410" width="1200" height="110" fill="url(#sea)"/>
+      <g stroke="#bff0fb" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
+        <path d="M60 445 q20 -10 40 0 t40 0"/><path d="M300 470 q20 -10 40 0 t40 0"/><path d="M640 450 q20 -10 40 0 t40 0"/>
+        <path d="M900 480 q20 -10 40 0 t40 0"/><path d="M780 430 q30 -8 60 0"/><path d="M1080 455 q20 -10 40 0 t40 0"/>
+      </g>
+      <!-- palm tree on a little island -->
+      <ellipse cx="1060" cy="415" rx="110" ry="16" fill="#f3c98b"/>
+      <path d="M1068 412 C1060 360, 1072 320, 1092 286" stroke="#7b4b2a" stroke-width="10" fill="none" stroke-linecap="round"/>
+      <g fill="#2f9e6a">
+        <path d="M1092 286 C1060 270, 1030 280, 1012 300 C1040 290, 1068 290, 1092 292 Z"/>
+        <path d="M1092 286 C1110 256, 1140 252, 1166 262 C1138 266, 1114 276, 1094 292 Z"/>
+        <path d="M1092 286 C1080 256, 1060 240, 1036 238 C1060 252, 1076 268, 1090 292 Z"/>
+        <path d="M1092 286 C1120 284, 1146 298, 1160 320 C1136 306, 1114 298, 1092 294 Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="top">
+    <div class="wrap">
+      <div class="brand">
+        <img src="icons/icon-192.png" alt="" width="40" height="40">
+        <div>
+          <h1 id="appTitle">Travel Fund</h1>
+          <p id="tripLine">Our 2027 Trip</p>
+        </div>
+        <span id="modeBadge" class="mode">View only</span>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-row">
+          <div>
+            <div class="k">Saved together</div>
+            <div class="big" id="totalSaved">₱0</div>
+            <div class="sub" id="totalGoal">of ₱0 goal</div>
+          </div>
+          <div class="ring" id="totalRing"></div>
+        </div>
+        <div class="route">
+          <div class="route-line"><div class="route-fill" id="routeFill"></div></div>
+          <div class="route-plane" id="routePlane">
+            <svg viewBox="0 0 24 24"><path d="M2.5 13.2l7.2-1.1 4.6-7.6c.4-.6 1.4-.4 1.4.4l-.9 6.6 5.1-.8c1.1-.2 1.9 1.3.7 1.8l-5.7 2.2.9 6.4c.1.8-.9 1.1-1.3.5l-3.8-5.7-7.5 1.2c-1 .1-1.4-1.3-.7-1.9z"/></svg>
+          </div>
+          <div class="route-ends"><span id="routeFrom">Jan 2027</span><span id="routeTo">Dec 2027</span></div>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="on" data-tab="overview">Overview</button>
+        <button data-tab="payments">Payments</button>
+        <button data-tab="ideas">Trip ideas</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="syncLine" class="sync"></p>
+
+    <!-- ===== OVERVIEW ===== -->
+    <section id="tab-overview" class="tab on">
+      <div id="nextCard" class="card next"></div>
+      <h2>Everyone's savings</h2>
+      <div id="memberGrid" class="members"></div>
+    </section>
+
+    <!-- ===== PAYMENTS ===== -->
+    <section id="tab-payments" class="tab">
+      <div class="legend">
+        <span><i class="dot paid"></i>Paid</span>
+        <span><i class="dot partial"></i>Partly paid</span>
+        <span><i class="dot due"></i>Not yet paid</span>
+        <span><i class="dot soon"></i>Upcoming</span>
+      </div>
+      <p class="hint admin-only">Tap a circle to record a payment.</p>
+      <div id="payTable" class="pay-table"></div>
+    </section>
+
+    <!-- ===== TRIP IDEAS ===== -->
+    <section id="tab-ideas" class="tab">
+      <div id="ideasBudget" class="card budget"></div>
+      <div class="filters" role="group" aria-label="Filter trip ideas">
+        <button class="on" data-f="all">All</button>
+        <button data-f="Philippines">🇵🇭 Philippines</button>
+        <button data-f="International">🌏 International</button>
+        <button data-f="fits">✅ Fits budget</button>
+      </div>
+      <div id="ideaGrid" class="ideas"></div>
+      <p class="fineprint">Rough per-person estimates for 5 people from Manila: promo airfare or bus, shared rooms, food, local transport and main tours. Not included: shopping, pasalubong, insurance. Fares change a lot — book during seat sales. Visa notes are for Philippine passports; always double-check before booking.</p>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section id="tab-settings" class="tab">
+      <div class="admin-only">
+        <h2>Trip details</h2>
+        <form id="settingsForm" class="card form">
+          <label>Trip name <input name="tripName" placeholder="e.g. Japan 2027"></label>
+          <label>Trip date (optional) <input type="date" name="tripDate"></label>
+          <div class="grid2">
+            <label>Start month <input type="month" name="startMonth" required></label>
+            <label>Last saving month <input type="month" name="endMonth" required></label>
+          </div>
+          <div class="grid2">
+            <label>Amount per cut-off <input type="number" name="perCutoff" min="1" step="1" inputmode="numeric" required></label>
+            <label>Currency <input name="currency" maxlength="4"></label>
+          </div>
+          <button class="btn" type="submit">Save trip details</button>
+        </form>
+
+        <h2>Members</h2>
+        <form id="membersForm" class="card form">
+          <div id="memberInputs" class="stack"></div>
+          <button type="button" class="btn ghost" id="addMemberBtn">+ Add member</button>
+          <button class="btn" type="submit">Save members</button>
+        </form>
+
+        <h2>Backup</h2>
+        <div class="card stack">
+          <button class="btn ghost" id="exportBtn">Download backup (.json)</button>
+          <label class="btn ghost file">Restore from backup
+            <input type="file" id="importInput" accept=".json,application/json" hidden>
+          </label>
+        </div>
+      </div>
+
+      <h2>Treasurer access</h2>
+      <div class="card form">
+        <p class="muted small" id="keyStatus">Only the treasurer can record payments. Everyone else sees a view-only tracker that updates automatically.</p>
+        <label>Edit key <input id="keyInput" type="password" autocomplete="off" placeholder="Paste the edit key here"></label>
+        <div class="row">
+          <button class="btn" id="saveKeyBtn">Unlock editing on this device</button>
+          <button class="btn ghost" id="removeKeyBtn" hidden>Lock (remove key)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- payment dialog -->
+  <dialog id="payDialog">
+    <form id="payForm" method="dialog" class="form">
+      <div class="dlg-head">
+        <span id="payAvatar" class="avatar"></span>
+        <div>
+          <h3 id="payWho">Name</h3>
+          <p class="muted small" id="payWhen">Cut-off</p>
+        </div>
+      </div>
+      <div class="quick">
+        <button type="button" class="chip" data-amt="full">Paid in full</button>
+        <button type="button" class="chip" data-amt="0">Not paid</button>
+      </div>
+      <div id="payPeople" class="pay-people" hidden></div>
+      <div class="grid2">
+        <label>Amount <input type="number" name="amount" min="0" step="1" inputmode="numeric"></label>
+        <label>Date paid <input type="date" name="paidOn"></label>
+      </div>
+      <label>Note (optional) <input name="note" placeholder="e.g. GCash, cash"></label>
+      <div class="dlg-actions">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="ideas.js?v=1.6"></script>
+  <script src="app.js?v=1.6"></script>
+</body>
+</html>

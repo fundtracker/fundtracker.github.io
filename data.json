@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "settings": {
+    "title": "Travel Fund",
+    "tripName": "Our 2027 Trip",
+    "tripDate": "",
+    "startMonth": "2027-01",
+    "endMonth": "2027-12",
+    "perCutoff": 1000,
+    "currency": "₱"
+  },
+  "members": [
+    {
+      "id": "shane",
+      "name": "Shane",
+      "companions": [
+        {
+          "id": "shane-daughter",
+          "name": "",
+          "relation": "daughter"
+        },
+        {
+          "id": "shane-sister",
+          "name": "",
+          "relation": "sister"
+        },
+        {
+          "id": "shane-partner",
+          "name": "",
+          "relation": "partner"
+        }
+      ],
+      "color": "pink"
+    },
+    {
+      "id": "sharica",
+      "name": "Sharica",
+      "companions": [
+        {
+          "id": "sharica-partner",
+          "name": "",
+          "relation": "partner"
+        }
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "rica",
+      "name": "Rica",
+      "companions": [
+        {
+          "id": "rica-partner",
+          "name": "",
+          "relation": "partner"
+        }
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "kem",
+      "name": "Kem",
+      "companions": [
+        {
+          "id": "kem-partner",
+          "name": "",
+          "relation": "partner"
+        }
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ericka",
+      "name": "Ericka",
+      "companions": [
+        {
+          "id": "ericka-partner",
+          "name": "",
+          "relation": "partner"
+        }
+      ],
+      "color": "green"
+    }
+  ],
+  "payments": {}
+}
